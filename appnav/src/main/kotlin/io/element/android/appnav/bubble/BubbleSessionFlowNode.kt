@@ -26,6 +26,7 @@ import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedInject
 import io.element.android.annotations.ContributesNode
 import io.element.android.appnav.di.SessionGraphFactory
+import io.element.android.appnav.loggedin.SendQueues
 import io.element.android.appnav.room.RoomFlowNode
 import io.element.android.appnav.room.RoomNavigationTarget
 import io.element.android.appnav.room.joined.JoinedRoomLoadedFlowNode
@@ -89,6 +90,10 @@ class BubbleSessionFlowNode(
 
     override fun onBuilt() {
         super.onBuilt()
+        // The send queue of a room is disabled when sending fails, and the main screen re-enables it when the sync is running again.
+        // The main screen may not be displayed while the bubble is, so do the same here, or messages sent from the bubble can stay
+        // in the send queue.
+        SendQueues(inputs.matrixClient, inputs.matrixClient.syncService).launchIn(lifecycleScope)
         lifecycle.subscribe(
             onResume = {
                 SingletonImageLoader.setUnsafe(imageLoaderHolder.get(inputs.matrixClient))
