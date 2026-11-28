@@ -67,6 +67,12 @@ class BubbleFlowNode(
         fun onDone()
 
         /**
+         * The user went back from the room, and nothing in the bubble handles it anymore: let the system handle the back press,
+         * which collapses the bubble.
+         */
+        fun onBackPressedInRoot()
+
+        /**
          * Open the main screen of the application, on the given room if any, focused on the given event or thread if any.
          */
         fun openInApp(sessionId: SessionId, roomId: RoomId?, eventId: EventId? = null, threadId: ThreadId? = null)

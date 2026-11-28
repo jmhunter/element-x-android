@@ -71,6 +71,11 @@ class BubbleActivity : NodeActivity() {
                 finish()
             }
 
+            override fun onBackPressedInRoot() {
+                // No back handler of the application is enabled anymore, so the system handles it and collapses the bubble
+                onBackPressedDispatcher.onBackPressed()
+            }
+
             override fun openInApp(sessionId: SessionId, roomId: RoomId?, eventId: EventId?, threadId: ThreadId?) {
                 openMainScreen(
                     appBindings.intentProvider().getViewRoomIntent(sessionId = sessionId, roomId = roomId, threadId = threadId, eventId = eventId)
